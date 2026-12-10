@@ -12,7 +12,7 @@ persitent_directory = "db/chroma_db"
 embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 db = Chroma(persist_directory=persitent_directory, embedding_function=embeddings)
 
-model = ChatGoogleGenerativeAI(model="gemini-3.8-flash")
+model = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
 
 # Store conversation as messages
 chat_history = []

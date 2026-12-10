@@ -2,7 +2,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import "./App.css";
 
-const API_URL = "http://localhost:8000/api/chat";
+const API_URL = "http://localhost:5000/chat";
 
 const suggestions = [
   {
