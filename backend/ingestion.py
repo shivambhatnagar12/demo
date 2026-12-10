@@ -1,7 +1,8 @@
 import os
 from dotenv import load_dotenv
 from langchain_chroma import Chroma
-from langchain_community.document_loaders import DirectoryLoader, TextLoader
+from langchain_community.document_loaders import (
+    DirectoryLoader, TextLoader, Docx2txtLoader)
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_text_splitters import CharacterTextSplitter
 
@@ -19,14 +20,24 @@ def load_documents(docs_path="docs"):
             f"The directory {docs_path} does not exist. Please create it and add your company files."
         )
 
-    loader = DirectoryLoader(
+    txt_loader = DirectoryLoader(
         path=docs_path,
         glob="*.txt",
         loader_cls=TextLoader,
         loader_kwargs={"encoding": "utf-8"},
     )
 
-    documents = loader.load()
+    docx_loader=DirectoryLoader(
+        path=docs_path,
+        glob="*.docx",
+        loader_cls=Docx2txtLoader
+    )
+
+    txt_documents=txt_loader.load()
+    docs_documents=docx_loader.load()
+
+
+    documents = txt_documents + docs_documents 
 
     if len(documents) == 0:
         raise FileNotFoundError(

@@ -66,7 +66,7 @@ def ask_question(user_question):
     Documents:
     {docs_text}
 
-    Please provide a clear, helpful answer using only the information from these documents. If you can't find the answer in the documents, say "I don't have enough information to answer that question based on the provided documents."
+    Please provide a clear short and precise answer highlight the important things with bold and dont use '*' anywhere, helpful answer using only the information from these documents in a clear format so that it is easy to understand . If you can't find the answer in the documents, say "I don't have enough information to answer that question based on the provided documents."
     """
 
     # Step 4: Get the answer
